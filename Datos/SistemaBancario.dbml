@@ -1,0 +1,1610 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SistemaBancario_MariaF" Class="SistemaBancarioDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=desktop-vifkion;Initial Catalog=SistemaBancario_MariaF;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="Datos.Properties.Settings" SettingsPropertyName="SistemaBancario_MariaFConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Auditoria" Member="Auditoria">
+    <Type Name="Auditoria">
+      <Column Name="AuditoriaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TablaAfectada" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Operacion" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="UsuarioSistema" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FechaOperacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ValoresAnteriores" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ValoresNuevos" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Empleado_Auditoria" Member="Empleado" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Beneficiario" Member="Beneficiario">
+    <Type Name="Beneficiario">
+      <Column Name="BeneficiarioID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuentaBeneficiario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="BancoDestino" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TipoCuentaDestino" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Cliente_Beneficiario" Member="Cliente" ThisKey="ClienteID" OtherKey="ClienteID" Type="Cliente" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CargoTarjeta" Member="CargoTarjeta">
+    <Type Name="CargoTarjeta">
+      <Column Name="CargoID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCargo" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Concepto" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaGeneracion" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuentaPagoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Cuenta_CargoTarjeta" Member="Cuenta" ThisKey="CuentaPagoID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="Empleado_CargoTarjeta" Member="Empleado" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+      <Association Name="Sucursal_CargoTarjeta" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+      <Association Name="Tarjeta_CargoTarjeta" Member="Tarjeta" ThisKey="TarjetaID" OtherKey="TarjetaID" Type="Tarjeta" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Cliente" Member="Cliente">
+    <Type Name="Cliente">
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaNacimiento" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Ocupacion" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IngresosMensuales" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Cliente_Beneficiario" Member="Beneficiario" ThisKey="ClienteID" OtherKey="ClienteID" Type="Beneficiario" />
+      <Association Name="Cliente_Cuenta" Member="Cuenta" ThisKey="ClienteID" OtherKey="ClienteID" Type="Cuenta" />
+      <Association Name="Cliente_Prestamo" Member="Prestamo" ThisKey="ClienteID" OtherKey="ClienteID" Type="Prestamo" />
+      <Association Name="Empleado_Cliente" Member="Empleado" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+      <Association Name="Sucursal_Cliente" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ConfiguracionSistema" Member="ConfiguracionSistema">
+    <Type Name="ConfiguracionSistema">
+      <Column Name="ConfigID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Parametro" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Valor" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="FechaModificacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModificadoPor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Cuenta" Member="Cuenta">
+    <Type Name="Cuenta">
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoCuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Saldo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoDisponible" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PIN" Type="System.String" DbType="NVarChar(4)" CanBeNull="true" />
+      <Column Name="IntentosBloqueo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UltimaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Cuenta_CargoTarjeta" Member="CargoTarjeta" ThisKey="CuentaID" OtherKey="CuentaPagoID" Type="CargoTarjeta" />
+      <Association Name="Cuenta_LogTransacciones" Member="LogTransacciones" ThisKey="CuentaID" OtherKey="CuentaID" Type="LogTransacciones" />
+      <Association Name="Cuenta_PagoServicios" Member="PagoServicios" ThisKey="CuentaID" OtherKey="CuentaID" Type="PagoServicios" />
+      <Association Name="Cuenta_Tarjeta" Member="Tarjeta" ThisKey="CuentaID" OtherKey="CuentaID" Type="Tarjeta" />
+      <Association Name="Cuenta_Transaccion" Member="Transaccion" ThisKey="CuentaID" OtherKey="CuentaID" Type="Transaccion" />
+      <Association Name="Cuenta_Transaccion1" Member="Transaccion1" ThisKey="CuentaID" OtherKey="CuentaDestinoID" Type="Transaccion" />
+      <Association Name="Cliente_Cuenta" Member="Cliente" ThisKey="ClienteID" OtherKey="ClienteID" Type="Cliente" IsForeignKey="true" />
+      <Association Name="Sucursal_Cuenta" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+      <Association Name="TipoCuenta_Cuenta" Member="TipoCuenta" ThisKey="TipoCuentaID" OtherKey="TipoCuentaID" Type="TipoCuenta" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Empleado" Member="Empleado">
+    <Type Name="Empleado">
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cargo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Salario" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="FechaIngreso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="Empleado_Auditoria" Member="Auditoria" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Auditoria" />
+      <Association Name="Empleado_CargoTarjeta" Member="CargoTarjeta" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="CargoTarjeta" />
+      <Association Name="Empleado_Cliente" Member="Cliente" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Cliente" />
+      <Association Name="Empleado_Prestamo" Member="Prestamo" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Prestamo" />
+      <Association Name="Empleado_Prestamo1" Member="Prestamo1" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Prestamo" />
+      <Association Name="Empleado_Transaccion" Member="Transaccion" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Transaccion" />
+      <Association Name="Sucursal_Empleado" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LogTransacciones" Member="LogTransacciones">
+    <Type Name="LogTransacciones">
+      <Column Name="LogID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SaldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaLog" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+      <Association Name="Cuenta_LogTransacciones" Member="Cuenta" ThisKey="CuentaID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="Transaccion_LogTransacciones" Member="Transaccion" ThisKey="TransaccionID" OtherKey="TransaccionID" Type="Transaccion" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PagoPrestamo" Member="PagoPrestamo">
+    <Type Name="PagoPrestamo">
+      <Column Name="PagoID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCapital" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoInteres" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiasVencimiento" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MoraAcumulada" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Association Name="Prestamo_PagoPrestamo" Member="Prestamo" ThisKey="PrestamoID" OtherKey="PrestamoID" Type="Prestamo" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PagoServicios" Member="PagoServicios">
+    <Type Name="PagoServicios">
+      <Column Name="PagoServicioID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ServicioID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ComprobantePago" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Association Name="Cuenta_PagoServicios" Member="Cuenta" ThisKey="CuentaID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="ServiciosPago_PagoServicios" Member="ServiciosPago" ThisKey="ServicioID" OtherKey="ServicioID" Type="ServiciosPago" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Prestamo" Member="Prestamo">
+    <Type Name="Prestamo">
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MontoSolicitado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoAprobado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="PlazoMeses" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaAprobacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaDesembolso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="Prestamo_PagoPrestamo" Member="PagoPrestamo" ThisKey="PrestamoID" OtherKey="PrestamoID" Type="PagoPrestamo" />
+      <Association Name="Cliente_Prestamo" Member="Cliente" ThisKey="ClienteID" OtherKey="ClienteID" Type="Cliente" IsForeignKey="true" />
+      <Association Name="Empleado_Prestamo" Member="Empleado" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+      <Association Name="Empleado_Prestamo1" Member="Empleado1" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+      <Association Name="Sucursal_Prestamo" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+      <Association Name="TipoPrestamo_Prestamo" Member="TipoPrestamo" ThisKey="TipoPrestamoID" OtherKey="TipoPrestamoID" Type="TipoPrestamo" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ServiciosPago" Member="ServiciosPago">
+    <Type Name="ServiciosPago">
+      <Column Name="ServicioID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Categoria" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Empresa" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CodigoServicio" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="ServiciosPago_PagoServicios" Member="PagoServicios" ThisKey="ServicioID" OtherKey="ServicioID" Type="PagoServicios" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Sucursal" Member="Sucursal">
+    <Type Name="Sucursal">
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Gerente" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Activa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="Sucursal_CargoTarjeta" Member="CargoTarjeta" ThisKey="SucursalID" OtherKey="SucursalID" Type="CargoTarjeta" />
+      <Association Name="Sucursal_Cliente" Member="Cliente" ThisKey="SucursalID" OtherKey="SucursalID" Type="Cliente" />
+      <Association Name="Sucursal_Cuenta" Member="Cuenta" ThisKey="SucursalID" OtherKey="SucursalID" Type="Cuenta" />
+      <Association Name="Sucursal_Empleado" Member="Empleado" ThisKey="SucursalID" OtherKey="SucursalID" Type="Empleado" />
+      <Association Name="Sucursal_Prestamo" Member="Prestamo" ThisKey="SucursalID" OtherKey="SucursalID" Type="Prestamo" />
+      <Association Name="Sucursal_Transaccion" Member="Transaccion" ThisKey="SucursalID" OtherKey="SucursalID" Type="Transaccion" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Tarjeta" Member="Tarjeta">
+    <Type Name="Tarjeta">
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroTarjeta" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaExpiracion" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="CVV" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="PIN" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="LimiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FechaEmision" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IntentosBloqueo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Tarjeta_CargoTarjeta" Member="CargoTarjeta" ThisKey="TarjetaID" OtherKey="TarjetaID" Type="CargoTarjeta" />
+      <Association Name="Cuenta_Tarjeta" Member="Cuenta" ThisKey="CuentaID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="TipoTarjeta_Tarjeta" Member="TipoTarjeta" ThisKey="TipoTarjetaID" OtherKey="TipoTarjetaID" Type="TipoTarjeta" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TipoCuenta" Member="TipoCuenta">
+    <Type Name="TipoCuenta">
+      <Column Name="TipoCuentaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MontoMinimoApertura" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="SaldoMinimo" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="ComisionMantenimiento" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,4)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TipoCuenta_Cuenta" Member="Cuenta" ThisKey="TipoCuentaID" OtherKey="TipoCuentaID" Type="Cuenta" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TipoPrestamo" Member="TipoPrestamo">
+    <Type Name="TipoPrestamo">
+      <Column Name="TipoPrestamoID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="PlazoMinimoMeses" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PlazoMaximoMeses" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MontoMinimo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MontoMaximo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="RequiereGarantia" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TipoPrestamo_Prestamo" Member="Prestamo" ThisKey="TipoPrestamoID" OtherKey="TipoPrestamoID" Type="Prestamo" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TipoTarjeta" Member="TipoTarjeta">
+    <Type Name="TipoTarjeta">
+      <Column Name="TipoTarjetaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="ComisionAnual" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TipoTarjeta_Tarjeta" Member="Tarjeta" ThisKey="TipoTarjetaID" OtherKey="TipoTarjetaID" Type="Tarjeta" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TipoTransaccion" Member="TipoTransaccion">
+    <Type Name="TipoTransaccion">
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="RequiereAutorizacion" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ComisionFija" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="ComisionPorcentaje" Type="System.Decimal" DbType="Decimal(5,4)" CanBeNull="true" />
+      <Column Name="MontoMaximo" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TipoTransaccion_Transaccion" Member="Transaccion" ThisKey="TipoTransaccionID" OtherKey="TipoTransaccionID" Type="Transaccion" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Transaccion" Member="Transaccion">
+    <Type Name="Transaccion">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CuentaDestinoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Transaccion_LogTransacciones" Member="LogTransacciones" ThisKey="TransaccionID" OtherKey="TransaccionID" Type="LogTransacciones" />
+      <Association Name="Cuenta_Transaccion" Member="Cuenta" ThisKey="CuentaID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="Cuenta_Transaccion1" Member="Cuenta1" ThisKey="CuentaDestinoID" OtherKey="CuentaID" Type="Cuenta" IsForeignKey="true" />
+      <Association Name="Empleado_Transaccion" Member="Empleado" ThisKey="EmpleadoID" OtherKey="EmpleadoID" Type="Empleado" IsForeignKey="true" />
+      <Association Name="Sucursal_Transaccion" Member="Sucursal" ThisKey="SucursalID" OtherKey="SucursalID" Type="Sucursal" IsForeignKey="true" />
+      <Association Name="TipoTransaccion_Transaccion" Member="TipoTransaccion" ThisKey="TipoTransaccionID" OtherKey="TipoTransaccionID" Type="TipoTransaccion" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Transaccion_Backup_20251009" Member="Transaccion_Backup_20251009">
+    <Type Name="Transaccion_Backup_20251009">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CuentaDestinoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.v_VistaCuenta" Member="v_VistaCuenta">
+    <Type Name="v_VistaCuenta">
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Expr1" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VW_PrestamosPendientes" Member="VW_PrestamosPendientes">
+    <Type Name="VW_PrestamosPendientes">
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoAprobado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuotasPendientes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MontoTotalPendiente" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VW_RankingSucursales" Member="VW_RankingSucursales">
+    <Type Name="VW_RankingSucursales">
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalTransacciones" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="ClientesUnicos" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MontoPromedio" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VW_ResumenCuentasCliente" Member="VW_ResumenCuentasCliente">
+    <Type Name="VW_ResumenCuentasCliente">
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NombreCompleto" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalCuentas" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SaldoTotal" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+      <Column Name="UltimaCuentaAbierta" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VW_TarjetasPorVencer" Member="VW_TarjetasPorVencer">
+    <Type Name="VW_TarjetasPorVencer">
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroTarjeta" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTarjeta" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaExpiracion" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="DiasParaVencer" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VW_TransaccionesDia" Member="VW_TransaccionesDia">
+    <Type Name="VW_TransaccionesDia">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Sucursal" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.CP_ActualizarBeneficiario" Method="CP_ActualizarBeneficiario">
+    <Parameter Name="BeneficiarioID" Parameter="beneficiarioID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="DNI" Parameter="dNI" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="CuentaBeneficiario" Parameter="cuentaBeneficiario" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="BancoDestino" Parameter="bancoDestino" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="TipoCuentaDestino" Parameter="tipoCuentaDestino" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_ActualizarCliente" Method="CP_ActualizarCliente">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Direccion" Parameter="direccion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="FechaNacimiento" Parameter="fechaNacimiento" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="Ocupacion" Parameter="ocupacion" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="IngresosMensuales" Parameter="ingresosMensuales" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_ActualizarClienteResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(21) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ActualizarCuenta" Method="CP_ActualizarCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoCuentaID" Parameter="tipoCuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroCuenta" Parameter="numeroCuenta" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Saldo" Parameter="saldo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoDisponible" Parameter="saldoDisponible" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaApertura" Parameter="fechaApertura" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="PIN" Parameter="pIN" Type="System.String" DbType="NVarChar(4)" />
+    <Parameter Name="IntentosBloqueo" Parameter="intentosBloqueo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UltimaTransaccion" Parameter="ultimaTransaccion" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_ActualizarEmpleado" Method="CP_ActualizarEmpleado">
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="DNI" Parameter="dNI" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Cargo" Parameter="cargo" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Salario" Parameter="salario" Type="System.Decimal" DbType="Decimal(10,2)" />
+    <Parameter Name="FechaIngreso" Parameter="fechaIngreso" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="CP_ActualizarEmpleadoResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(22) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ActualizarTipoCuenta" Method="CP_ActualizarTipoCuenta">
+    <Parameter Name="TipoCuentaID" Parameter="tipoCuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="MontoMinimoApertura" Parameter="montoMinimoApertura" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoMinimo" Parameter="saldoMinimo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="ComisionMantenimiento" Parameter="comisionMantenimiento" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="TasaInteres" Parameter="tasaInteres" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_BuscarConfiguracionPorParametro" Method="CP_BuscarConfiguracionPorParametro">
+    <Parameter Name="Parametro" Parameter="parametro" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="CP_BuscarConfiguracionPorParametroResult">
+      <Column Name="ConfigID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Parametro" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Valor" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="FechaModificacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModificadoPor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_EliminarBeneficiario" Method="CP_EliminarBeneficiario">
+    <Parameter Name="BeneficiarioID" Parameter="beneficiarioID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_EliminarCliente" Method="CP_EliminarCliente">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_EliminarClienteResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(29) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_EliminarConfiguracion" Method="CP_EliminarConfiguracion">
+    <Parameter Name="ConfigID" Parameter="configID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_EliminarConfiguracionResult">
+      <Column Name="FilasAfectadas" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_EliminarCuenta" Method="CP_EliminarCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_EliminarCuentaResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(33) NOT NULL" CanBeNull="false" />
+      <Column Name="Resultado" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_EliminarEmpleado" Method="CP_EliminarEmpleado">
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_EliminarEmpleadoResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(22) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_EliminarTarjeta" Method="CP_EliminarTarjeta">
+    <Parameter Name="TarjetaID" Parameter="tarjetaID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_EliminarTipoCuenta" Method="CP_EliminarTipoCuenta">
+    <Parameter Name="TipoCuentaID" Parameter="tipoCuentaID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_EliminarTipoTarjeta" Method="CP_EliminarTipoTarjeta">
+    <Parameter Name="TipoTarjetaID" Parameter="tipoTarjetaID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarAuditoria" Method="CP_InsertarAuditoria">
+    <Parameter Name="TablaAfectada" Parameter="tablaAfectada" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Operacion" Parameter="operacion" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="UsuarioSistema" Parameter="usuarioSistema" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaOperacion" Parameter="fechaOperacion" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ValoresAnteriores" Parameter="valoresAnteriores" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="ValoresNuevos" Parameter="valoresNuevos" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="DireccionIP" Parameter="direccionIP" Type="System.String" DbType="NVarChar(45)" />
+    <Parameter Name="Observaciones" Parameter="observaciones" Type="System.String" DbType="NVarChar(500)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarBeneficiario" Method="CP_InsertarBeneficiario">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="DNI" Parameter="dNI" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="CuentaBeneficiario" Parameter="cuentaBeneficiario" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="BancoDestino" Parameter="bancoDestino" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="TipoCuentaDestino" Parameter="tipoCuentaDestino" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="FechaRegistro" Parameter="fechaRegistro" Type="System.DateTime" DbType="DateTime" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarCliente" Method="CP_InsertarCliente">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="DNI" Parameter="dNI" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Direccion" Parameter="direccion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="FechaNacimiento" Parameter="fechaNacimiento" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="Ocupacion" Parameter="ocupacion" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="IngresosMensuales" Parameter="ingresosMensuales" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_InsertarClienteResult">
+      <Column Name="ClienteID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(27) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_InsertarConfiguracion" Method="CP_InsertarConfiguracion">
+    <Parameter Name="Parametro" Parameter="parametro" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="ModificadoPor" Parameter="modificadoPor" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="CP_InsertarConfiguracionResult">
+      <Column Name="NuevoConfigID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_InsertarCuenta" Method="CP_InsertarCuenta">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoCuentaID" Parameter="tipoCuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroCuenta" Parameter="numeroCuenta" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Saldo" Parameter="saldo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoDisponible" Parameter="saldoDisponible" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaApertura" Parameter="fechaApertura" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="PIN" Parameter="pIN" Type="System.String" DbType="NVarChar(4)" />
+    <Parameter Name="IntentosBloqueo" Parameter="intentosBloqueo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UltimaTransaccion" Parameter="ultimaTransaccion" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarEmpleado" Method="CP_InsertarEmpleado">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Apellido" Parameter="apellido" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="DNI" Parameter="dNI" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Cargo" Parameter="cargo" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Salario" Parameter="salario" Type="System.Decimal" DbType="Decimal(10,2)" />
+    <Parameter Name="FechaIngreso" Parameter="fechaIngreso" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="CP_InsertarEmpleadoResult">
+      <Column Name="EmpleadoID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(28) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_InsertarLogTransaccion" Method="CP_InsertarLogTransaccion">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoOperacion" Parameter="tipoOperacion" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SaldoAnterior" Parameter="saldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoNuevo" Parameter="saldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaLog" Parameter="fechaLog" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Usuario" Parameter="usuario" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="DireccionIP" Parameter="direccionIP" Type="System.String" DbType="NVarChar(45)" />
+    <ElementType Name="CP_InsertarLogTransaccionResult">
+      <Column Name="NuevoLogID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_InsertarTarjeta" Method="CP_InsertarTarjeta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoTarjetaID" Parameter="tipoTarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroTarjeta" Parameter="numeroTarjeta" Type="System.String" DbType="NVarChar(16)" />
+    <Parameter Name="CVV" Parameter="cVV" Type="System.String" DbType="NVarChar(3)" />
+    <Parameter Name="PIN" Parameter="pIN" Type="System.String" DbType="NVarChar(64)" />
+    <Parameter Name="LimiteCredito" Parameter="limiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" />
+    <Parameter Name="LimiteDisponible" Parameter="limiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="FechaEmision" Parameter="fechaEmision" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="FechaExpiracion" Parameter="fechaExpiracion" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="IntentosBloqueo" Parameter="intentosBloqueo" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarTipoCuenta" Method="CP_InsertarTipoCuenta">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="MontoMinimoApertura" Parameter="montoMinimoApertura" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoMinimo" Parameter="saldoMinimo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="ComisionMantenimiento" Parameter="comisionMantenimiento" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="TasaInteres" Parameter="tasaInteres" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_InsertarTipoTarjeta" Method="CP_InsertarTipoTarjeta">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="LimiteCredito" Parameter="limiteCredito" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="TasaInteres" Parameter="tasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" />
+    <Parameter Name="ComisionAnual" Parameter="comisionAnual" Type="System.Decimal" DbType="Decimal(10,2)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="CP_InsertarTipoTarjetaResult">
+      <Column Name="NuevoID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarAuditoria_Filtro" Method="CP_ListarAuditoria_Filtro">
+    <Parameter Name="ValorBusqueda" Parameter="valorBusqueda" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="FechaInicio" Parameter="fechaInicio" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaFin" Parameter="fechaFin" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="CP_ListarAuditoria_FiltroResult">
+      <Column Name="AuditoriaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TablaAfectada" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Operacion" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="UsuarioSistema" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FechaOperacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ValoresAnteriores" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ValoresNuevos" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarBenificiario_Filtro" Method="CP_ListarBenificiario_Filtro">
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="CP_ListarBenificiario_FiltroResult">
+      <Column Name="BeneficiarioID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuentaBeneficiario" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="BancoDestino" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TipoCuentaDestino" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarCliente_Filtro" Method="CP_ListarCliente_Filtro">
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="CP_ListarCliente_FiltroResult">
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaNacimiento" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Ocupacion" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IngresosMensuales" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarConfiguracionSistema" Method="CP_ListarConfiguracionSistema">
+    <ElementType Name="CP_ListarConfiguracionSistemaResult">
+      <Column Name="ConfigID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Parametro" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Valor" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="FechaModificacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModificadoPor" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarCuenta_Filtro" Method="CP_ListarCuenta_Filtro">
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="CP_ListarCuenta_FiltroResult">
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoCuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Saldo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoDisponible" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PIN" Type="System.String" DbType="NVarChar(4)" CanBeNull="true" />
+      <Column Name="IntentosBloqueo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UltimaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ClienteNombre" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TipoCuentaDescripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SucursalNombre" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarEmpleado_Filtro" Method="CP_ListarEmpleado_Filtro">
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="CP_ListarEmpleado_FiltroResult">
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Apellido" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cargo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Salario" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="FechaIngreso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarLogTransacciones" Method="CP_ListarLogTransacciones">
+    <ElementType Name="CP_ListarLogTransaccionesResult">
+      <Column Name="LogID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SaldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaLog" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarLogTransacciones_Filtro" Method="CP_ListarLogTransacciones_Filtro">
+    <Parameter Name="FechaInicio" Parameter="fechaInicio" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaFin" Parameter="fechaFin" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Usuario" Parameter="usuario" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="TipoOperacion" Parameter="tipoOperacion" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="CP_ListarLogTransacciones_FiltroResult">
+      <Column Name="LogID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SaldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaLog" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarTarjeta_Filtro" Method="CP_ListarTarjeta_Filtro">
+    <Parameter Name="filtro" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="CP_ListarTarjeta_FiltroResult">
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroTarjeta" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="CVV" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="PIN" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="LimiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FechaEmision" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaExpiracion" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="IntentosBloqueo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarTipoCuenta_Filtro" Method="CP_ListarTipoCuenta_Filtro">
+    <Parameter Name="Filtro" Parameter="filtro" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="CP_ListarTipoCuenta_FiltroResult">
+      <Column Name="TipoCuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoMinimoApertura" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="SaldoMinimo" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="ComisionMantenimiento" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,4) NOT NULL" CanBeNull="false" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ListarTipoTarjeta_Filtro" Method="CP_ListarTipoTarjeta_Filtro">
+    <Parameter Name="filtro" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="CP_ListarTipoTarjeta_FiltroResult">
+      <Column Name="TipoTarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="ComisionAnual" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ModificarConfiguracion" Method="CP_ModificarConfiguracion">
+    <Parameter Name="ConfigID" Parameter="configID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Parametro" Parameter="parametro" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Valor" Parameter="valor" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="ModificadoPor" Parameter="modificadoPor" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="CP_ModificarConfiguracionResult">
+      <Column Name="FilasAfectadas" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ModificarTarjeta" Method="CP_ModificarTarjeta">
+    <Parameter Name="TarjetaID" Parameter="tarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoTarjetaID" Parameter="tipoTarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroTarjeta" Parameter="numeroTarjeta" Type="System.String" DbType="NVarChar(16)" />
+    <Parameter Name="CVV" Parameter="cVV" Type="System.String" DbType="NVarChar(3)" />
+    <Parameter Name="PIN" Parameter="pIN" Type="System.String" DbType="NVarChar(64)" />
+    <Parameter Name="LimiteCredito" Parameter="limiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" />
+    <Parameter Name="LimiteDisponible" Parameter="limiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="FechaEmision" Parameter="fechaEmision" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="FechaExpiracion" Parameter="fechaExpiracion" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="IntentosBloqueo" Parameter="intentosBloqueo" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_ModificarTipoTarjeta" Method="CP_ModificarTipoTarjeta">
+    <Parameter Name="TipoTarjetaID" Parameter="tipoTarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="LimiteCredito" Parameter="limiteCredito" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="TasaInteres" Parameter="tasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" />
+    <Parameter Name="ComisionAnual" Parameter="comisionAnual" Type="System.Decimal" DbType="Decimal(10,2)" />
+    <Parameter Name="Activo" Parameter="activo" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.CP_ObtenerEstadosCuenta" Method="CP_ObtenerEstadosCuenta">
+    <ElementType Name="CP_ObtenerEstadosCuentaResult">
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ObtenerLogsPorCuenta" Method="CP_ObtenerLogsPorCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_ObtenerLogsPorCuentaResult">
+      <Column Name="LogID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SaldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaLog" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.CP_ObtenerLogsPorTransaccion" Method="CP_ObtenerLogsPorTransaccion">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="CP_ObtenerLogsPorTransaccionResult">
+      <Column Name="LogID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SaldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaLog" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DireccionIP" Type="System.String" DbType="NVarChar(45)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ActualizarCargosVencidos" Method="sp_ActualizarCargosVencidos">
+    <ElementType Name="sp_ActualizarCargosVencidosResult">
+      <Column Name="CargosActualizados" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ActualizarCuotaPrestamo" Method="sp_ActualizarCuotaPrestamo">
+    <Parameter Name="PagoID" Parameter="pagoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaVencimiento" Parameter="fechaVencimiento" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="MontoCapital" Parameter="montoCapital" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="MontoInteres" Parameter="montoInteres" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="MontoTotal" Parameter="montoTotal" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaPago" Parameter="fechaPago" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="MontoPagado" Parameter="montoPagado" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_ActualizarCuotaPrestamoResult">
+      <Column Name="Exitoso" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ActualizarEstadoTransaccion" Method="sp_ActualizarEstadoTransaccion">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NuevoEstado" Parameter="nuevoEstado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Observaciones" Parameter="observaciones" Type="System.String" DbType="NVarChar(500)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AprobarPrestamo" Method="sp_AprobarPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaAprobacion" Parameter="fechaAprobacion" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaVencimiento" Parameter="fechaVencimiento" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="TasaInteres" Parameter="tasaInteres" Type="System.Decimal" DbType="Decimal(5,4)" />
+    <Parameter Name="MontoAprobado" Parameter="montoAprobado" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <ElementType Name="sp_AprobarPrestamoResult">
+      <Column Name="FilasAfectadas" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_BloquearCuenta" Method="SP_BloquearCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Bloquear" Parameter="bloquear" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="SP_BloquearCuentaResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ConsultarEstadoPrestamo" Method="sp_ConsultarEstadoPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ConsultarEstadoPrestamoResult">
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoSolicitado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoAprobado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="PlazoMeses" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaAprobacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaDesembolso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TotalCuotas" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CuotasPagadas" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SaldoPendiente" Type="System.Decimal" DbType="Decimal(38,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ConsultarHistorialTransacciones" Method="sp_ConsultarHistorialTransacciones">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaDesde" Parameter="fechaDesde" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaHasta" Parameter="fechaHasta" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Limite" Parameter="limite" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ConsultarHistorialTransaccionesResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoOperacion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Usuario" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ConsultarMovimientosPorFecha" Method="SP_ConsultarMovimientosPorFecha">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaInicio" Parameter="fechaInicio" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="FechaFin" Parameter="fechaFin" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="SP_ConsultarMovimientosPorFechaResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuentaDestino" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Sucursal" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ConsultarSaldo" Method="SP_ConsultarSaldo">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_ConsultarSaldoResult">
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Saldo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoActualDisponible" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TipoCuenta" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Propietario" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="EstadoCuenta" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="UltimasTransacciones" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_CrearPrestamo" Method="sp_CrearPrestamo">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoPrestamoID" Parameter="tipoPrestamoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MontoSolicitado" Parameter="montoSolicitado" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="PlazoMeses" Parameter="plazoMeses" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Observaciones" Parameter="observaciones" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="FechaSolicitud" Parameter="fechaSolicitud" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="EstadoInicial" Parameter="estadoInicial" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_CrearPrestamoResult">
+      <Column Name="PrestamoID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(28) NOT NULL" CanBeNull="false" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_EliminarCuotaPrestamo" Method="sp_EliminarCuotaPrestamo">
+    <Parameter Name="PagoID" Parameter="pagoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_EliminarCuotaPrestamoResult">
+      <Column Name="Exitoso" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_EliminarSucursal" Method="sp_EliminarSucursal">
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_EliminarSucursalResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(31) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_GenerarCargosTarjeta" Method="sp_GenerarCargosTarjeta">
+    <Parameter Name="TarjetaID" Parameter="tarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MontoCargo" Parameter="montoCargo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Concepto" Parameter="concepto" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="FechaVencimiento" Parameter="fechaVencimiento" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="sp_GenerarCargosTarjetaResult">
+      <Column Name="CargoID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(27) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_GenerarComprobante" Method="SP_GenerarComprobante">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_GenerarComprobanteResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreCliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Sucursal" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CuentaDestino" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Empleado" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_GenerarCuotasPrestamo" Method="sp_GenerarCuotasPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_GenerarCuotasPrestamoResult">
+      <Column Name="CuotasGeneradas" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(29) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_InsertarCuotaPrestamo" Method="sp_InsertarCuotaPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroCuota" Parameter="numeroCuota" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaVencimiento" Parameter="fechaVencimiento" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="MontoCapital" Parameter="montoCapital" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="MontoInteres" Parameter="montoInteres" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="MontoTotal" Parameter="montoTotal" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_InsertarCuotaPrestamoResult">
+      <Column Name="PagoID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_InsertarLogTransaccion" Method="sp_InsertarLogTransaccion">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoOperacion" Parameter="tipoOperacion" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SaldoAnterior" Parameter="saldoAnterior" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="SaldoNuevo" Parameter="saldoNuevo" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaLog" Parameter="fechaLog" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="Usuario" Parameter="usuario" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="DireccionIP" Parameter="direccionIP" Type="System.String" DbType="NVarChar(45)" />
+    <ElementType Name="sp_InsertarLogTransaccionResult">
+      <Column Name="NuevoLogID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_InsertarSucursal" Method="sp_InsertarSucursal">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Direccion" Parameter="direccion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Codigo" Parameter="codigo" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="Gerente" Parameter="gerente" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="sp_InsertarSucursalResult">
+      <Column Name="SucursalID" Type="System.Decimal" DbType="Decimal(38,0)" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(28) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_InsertarTransaccion" Method="sp_InsertarTransaccion">
+    <Parameter Name="TipoTransaccionID" Parameter="tipoTransaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Monto" Parameter="monto" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="NumeroReferencia" Parameter="numeroReferencia" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_ListarCargosTarjeta" Method="sp_ListarCargosTarjeta">
+    <Parameter Name="TarjetaID" Parameter="tarjetaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_ListarCargosTarjetaResult">
+      <Column Name="CargoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroTarjeta" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCargo" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Concepto" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaGeneracion" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CuentaPago" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiasVencimiento" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="LimiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NombreCliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarCuotasPorPrestamo" Method="sp_ListarCuotasPorPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ListarCuotasPorPrestamoResult">
+      <Column Name="PagoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCapital" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoInteres" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(13,2)" CanBeNull="true" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiasVencimiento" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MoraAcumulada" Type="System.Decimal" DbType="Decimal(27,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarCuotasVencidas" Method="sp_ListarCuotasVencidas">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ListarCuotasVencidasResult">
+      <Column Name="PagoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCapital" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoInteres" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(13,2)" CanBeNull="true" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiasVencimiento" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MoraAcumulada" Type="System.Decimal" DbType="Decimal(27,4)" CanBeNull="true" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoSolicitado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarPrestamosFiltro" Method="sp_ListarPrestamosFiltro">
+    <Parameter Name="ClienteID" Parameter="clienteID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoPrestamoID" Parameter="tipoPrestamoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="FechaDesde" Parameter="fechaDesde" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaHasta" Parameter="fechaHasta" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="sp_ListarPrestamosFiltroResult">
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoSolicitado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoAprobado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
+      <Column Name="PlazoMeses" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaAprobacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaDesembolso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreSucursal" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="NombreEmpleado" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarSucursalesFiltro" Method="sp_ListarSucursalesFiltro">
+    <Parameter Name="Ciudad" Parameter="ciudad" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Activa" Parameter="activa" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="sp_ListarSucursalesFiltroResult">
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Codigo" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="Gerente" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Activa" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarTiposTransaccion" Method="sp_ListarTiposTransaccion">
+    <ElementType Name="sp_ListarTiposTransaccionResult">
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Activo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ComisionFija" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="ComisionPorcentaje" Type="System.Decimal" DbType="Decimal(5,4)" CanBeNull="true" />
+      <Column Name="MontoMaximo" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarTodasLasTransacciones" Method="sp_ListarTodasLasTransacciones">
+    <Parameter Name="FechaDesde" Parameter="fechaDesde" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaHasta" Parameter="fechaHasta" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="TipoTransaccionID" Parameter="tipoTransaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Limite" Parameter="limite" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ListarTodasLasTransaccionesResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Cliente" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionNombre" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CuentaDestinoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NombreSucursal" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NombreEmpleado" Type="System.String" DbType="NVarChar(201)" CanBeNull="true" />
+      <Column Name="Canal" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ListarTransaccionesPorCuenta" Method="sp_ListarTransaccionesPorCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaDesde" Parameter="fechaDesde" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="FechaHasta" Parameter="fechaHasta" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="TipoTransaccionID" Parameter="tipoTransaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Estado" Parameter="estado" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_ListarTransaccionesPorCuentaResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ModificarSucursal" Method="sp_ModificarSucursal">
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Direccion" Parameter="direccion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Telefono" Parameter="telefono" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="Gerente" Parameter="gerente" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Activa" Parameter="activa" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="sp_ModificarSucursalResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(32) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerCargosPendientesTarjeta" Method="sp_ObtenerCargosPendientesTarjeta">
+    <Parameter Name="TarjetaID" Parameter="tarjetaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ObtenerCargosPendientesTarjetaResult">
+      <Column Name="CargoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCargo" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Concepto" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaGeneracion" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiasVencimiento" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EstadoVencimiento" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ObtenerCuentaCompleta" Method="SP_ObtenerCuentaCompleta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_ObtenerCuentaCompletaResult">
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoCuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Saldo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SaldoDisponible" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="FechaApertura" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EstadoCuenta" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PIN" Type="System.String" DbType="NVarChar(4)" CanBeNull="true" />
+      <Column Name="IntentosBloqueo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UltimaTransaccion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NombreCliente" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="ApellidoCliente" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Direccion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Telefono" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaNacimiento" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Ocupacion" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="IngresosMensuales" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EstadoCliente" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TipoCuentaNombre" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TipoCuentaDescripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="MontoMinimoApertura" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="SaldoMinimo" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="ComisionMantenimiento" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,4)" CanBeNull="true" />
+      <Column Name="TipoCuentaActivo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="NombreSucursal" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DireccionSucursal" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="TelefonoSucursal" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="CodigoSucursal" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Gerente" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FechaAperturaSucursal" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="SucursalActiva" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TarjetaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NumeroTarjeta" Type="System.String" DbType="NVarChar(16)" CanBeNull="true" />
+      <Column Name="FechaExpiracion" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CVV" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
+      <Column Name="PINTarjeta" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="LimiteCredito" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="LimiteDisponible" Type="System.Decimal" DbType="Decimal(15,2)" CanBeNull="true" />
+      <Column Name="EstadoTarjeta" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FechaEmision" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TipoTarjetaNombre" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TipoTarjetaDescripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="LimiteCreditoTipo" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteresTarjeta" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="ComisionAnual" Type="System.Decimal" DbType="Decimal(10,2)" CanBeNull="true" />
+      <Column Name="TipoTarjetaActivo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="NombreCompleto" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerCuotasPrestamo" Method="sp_ObtenerCuotasPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ObtenerCuotasPrestamoResult">
+      <Column Name="PagoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MontoCapital" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoInteres" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaVencimiento" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="FechaPago" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerEstadisticasPrestamos" Method="sp_ObtenerEstadisticasPrestamos">
+    <ElementType Name="sp_ObtenerEstadisticasPrestamosResult">
+      <Column Name="TotalPrestamos" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Pendientes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Aprobados" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(38,2) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerEstadosPrestamos" Method="sp_ObtenerEstadosPrestamos">
+    <ElementType Name="sp_ObtenerEstadosPrestamosResult">
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ObtenerHistorialTransacciones" Method="SP_ObtenerHistorialTransacciones">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FechaInicio" Parameter="fechaInicio" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="FechaFin" Parameter="fechaFin" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="TipoTransaccionID" Parameter="tipoTransaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Top" Parameter="top" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_ObtenerHistorialTransaccionesResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ObtenerLimitesCuenta" Method="SP_ObtenerLimitesCuenta">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_ObtenerLimitesCuentaResult">
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LimiteDiario" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LimiteTransaccion" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MontoAcumuladoHoy" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MontoDisponibleDiario" Type="System.Decimal" DbType="Decimal(19,2)" CanBeNull="true" />
+      <Column Name="MontoMaximoTransaccion" Type="System.Decimal" DbType="Decimal(19,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerPrestamoPorID" Method="sp_ObtenerPrestamoPorID">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ObtenerPrestamoPorIDResult">
+      <Column Name="PrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ClienteID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoPrestamoID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MontoSolicitado" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoAprobado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TasaInteres" Type="System.Decimal" DbType="Decimal(5,2)" CanBeNull="true" />
+      <Column Name="PlazoMeses" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CuotaMensual" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="FechaSolicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaAprobacion" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FechaDesembolso" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="EmpleadoID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Observaciones" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ObtenerTransaccionPorID" Method="sp_ObtenerTransaccionPorID">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ObtenerTransaccionPorIDResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccionID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TipoTransaccion" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CuentaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroCuenta" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Monto" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Comision" Type="System.Decimal" DbType="Decimal(8,2)" CanBeNull="true" />
+      <Column Name="MontoTotal" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
+      <Column Name="Fecha" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Descripcion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="SucursalID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_PagarCargoTarjeta" Method="sp_PagarCargoTarjeta">
+    <Parameter Name="CargoID" Parameter="cargoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaPagoID" Parameter="cuentaPagoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MontoPagado" Parameter="montoPagado" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_PagarCargoTarjetaResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(27) NOT NULL" CanBeNull="false" />
+      <Column Name="MontoPagado" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NuevoLimiteDisponible" Type="System.Decimal" DbType="Decimal(19,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_PagarCuotaPrestamo" Method="sp_PagarCuotaPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="NumeroCuota" Parameter="numeroCuota" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MontoPagado" Parameter="montoPagado" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="FechaPago" Parameter="fechaPago" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="sp_PagarCuotaPrestamoResult">
+      <Column Name="Exitoso" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_PagoServicios" Method="SP_PagoServicios">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="TipoServicio" Parameter="tipoServicio" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="Monto" Parameter="monto" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Comision" Parameter="comision" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="NumeroReferencia" Parameter="numeroReferencia" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_PagoServiciosResult">
+      <Column Name="TransaccionID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(27) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_RealizarDeposito" Method="sp_RealizarDeposito">
+    <Parameter Name="NumeroCuenta" Parameter="numeroCuenta" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Monto" Parameter="monto" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_RealizarDepositoResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(31) NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_RealizarRetiro" Method="sp_RealizarRetiro">
+    <Parameter Name="NumeroCuenta" Parameter="numeroCuenta" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="Monto" Parameter="monto" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="PIN" Parameter="pIN" Type="System.String" DbType="NVarChar(4)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_RealizarRetiroResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(29) NOT NULL" CanBeNull="false" />
+      <Column Name="NumeroReferencia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_RealizarTransferencia" Method="sp_RealizarTransferencia">
+    <Parameter Name="CuentaOrigenID" Parameter="cuentaOrigenID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CuentaDestinoID" Parameter="cuentaDestinoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Monto" Parameter="monto" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Descripcion" Parameter="descripcion" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="NumeroReferencia" Parameter="numeroReferencia" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SucursalID" Parameter="sucursalID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Canal" Parameter="canal" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="ResultadoTransaccionOrigenID" Parameter="resultadoTransaccionOrigenID" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="ResultadoTransaccionDestinoID" Parameter="resultadoTransaccionDestinoID" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_RechazarPrestamo" Method="sp_RechazarPrestamo">
+    <Parameter Name="PrestamoID" Parameter="prestamoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_RechazarPrestamoResult">
+      <Column Name="FilasAfectadas" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_RegistrarAuditoria" Method="sp_RegistrarAuditoria">
+    <Parameter Name="TablaAfectada" Parameter="tablaAfectada" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Operacion" Parameter="operacion" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="UsuarioSistema" Parameter="usuarioSistema" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ValoresAnteriores" Parameter="valoresAnteriores" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="ValoresNuevos" Parameter="valoresNuevos" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="DireccionIP" Parameter="direccionIP" Type="System.String" DbType="NVarChar(45)" />
+    <Parameter Name="Observaciones" Parameter="observaciones" Type="System.String" DbType="NVarChar(500)" />
+    <ElementType Name="sp_RegistrarAuditoriaResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(33) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_RevertirTransaccion" Method="SP_RevertirTransaccion">
+    <Parameter Name="TransaccionID" Parameter="transaccionID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MotivoReversa" Parameter="motivoReversa" Type="System.String" DbType="VarChar(255)" />
+    <Parameter Name="EmpleadoID" Parameter="empleadoID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_RevertirTransaccionResult">
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(34) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_ValidarCredenciales" Method="sp_ValidarCredenciales">
+    <Parameter Name="Usuario" Parameter="usuario" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Password" Parameter="password" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="TipoUsuario" Parameter="tipoUsuario" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="sp_ValidarCredencialesResult">
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="NombreCompleto" Type="System.String" DbType="NVarChar(201) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Estado" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TipoUsuario" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_ValidarLimitesDiarios" Method="SP_ValidarLimitesDiarios">
+    <Parameter Name="CuentaID" Parameter="cuentaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MontoTransaccion" Parameter="montoTransaccion" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="TipoTransaccionID" Parameter="tipoTransaccionID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_ValidarLimitesDiariosResult">
+      <Column Name="EsValido" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Mensaje" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="MontoAcumuladoHoy" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LimiteDiario" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="MontoDisponible" Type="System.Decimal" DbType="Decimal(19,2)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

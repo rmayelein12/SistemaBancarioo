@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPrestamosPendientes" targetNamespace="http://tempuri.org/DSPrestamosPendientes.xsd" xmlns:mstns="http://tempuri.org/DSPrestamosPendientes.xsd" xmlns="http://tempuri.org/DSPrestamosPendientes.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="SistemaBancario_MariaFConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="SistemaBancario_MariaFConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.Presentacion.Properties.Settings.GlobalReference.Default.SistemaBancario_MariaFConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VW_PrestamosPendientesTableAdapter" GeneratorDataComponentClassName="VW_PrestamosPendientesTableAdapter" Name="VW_PrestamosPendientes" UserDataComponentName="VW_PrestamosPendientesTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="SistemaBancario_MariaFConnectionString (Settings)" DbObjectName="SistemaBancario_MariaF.dbo.VW_PrestamosPendientes" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT PrestamoID, Cliente, TipoPrestamo, MontoAprobado, CuotaMensual, FechaSolicitud, Estado, CuotasPendientes, MontoTotalPendiente FROM dbo.VW_PrestamosPendientes</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="PrestamoID" DataSetColumn="PrestamoID" />
+              <Mapping SourceColumn="Cliente" DataSetColumn="Cliente" />
+              <Mapping SourceColumn="TipoPrestamo" DataSetColumn="TipoPrestamo" />
+              <Mapping SourceColumn="MontoAprobado" DataSetColumn="MontoAprobado" />
+              <Mapping SourceColumn="CuotaMensual" DataSetColumn="CuotaMensual" />
+              <Mapping SourceColumn="FechaSolicitud" DataSetColumn="FechaSolicitud" />
+              <Mapping SourceColumn="Estado" DataSetColumn="Estado" />
+              <Mapping SourceColumn="CuotasPendientes" DataSetColumn="CuotasPendientes" />
+              <Mapping SourceColumn="MontoTotalPendiente" DataSetColumn="MontoTotalPendiente" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPrestamosPendientes" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="DSPrestamosPendientes" msprop:Generator_DataSetName="DSPrestamosPendientes">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="VW_PrestamosPendientes" msprop:Generator_RowEvHandlerName="VW_PrestamosPendientesRowChangeEventHandler" msprop:Generator_RowDeletedName="VW_PrestamosPendientesRowDeleted" msprop:Generator_RowDeletingName="VW_PrestamosPendientesRowDeleting" msprop:Generator_RowEvArgName="VW_PrestamosPendientesRowChangeEvent" msprop:Generator_TablePropName="VW_PrestamosPendientes" msprop:Generator_RowChangedName="VW_PrestamosPendientesRowChanged" msprop:Generator_RowChangingName="VW_PrestamosPendientesRowChanging" msprop:Generator_TableClassName="VW_PrestamosPendientesDataTable" msprop:Generator_RowClassName="VW_PrestamosPendientesRow" msprop:Generator_TableVarName="tableVW_PrestamosPendientes" msprop:Generator_UserTableName="VW_PrestamosPendientes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PrestamoID" msprop:Generator_ColumnPropNameInRow="PrestamoID" msprop:Generator_ColumnPropNameInTable="PrestamoIDColumn" msprop:Generator_ColumnVarNameInTable="columnPrestamoID" msprop:Generator_UserColumnName="PrestamoID" type="xs:int" />
+              <xs:element name="Cliente" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Cliente" msprop:Generator_ColumnPropNameInTable="ClienteColumn" msprop:Generator_ColumnVarNameInTable="columnCliente" msprop:Generator_UserColumnName="Cliente" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="201" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TipoPrestamo" msprop:Generator_ColumnPropNameInRow="TipoPrestamo" msprop:Generator_ColumnPropNameInTable="TipoPrestamoColumn" msprop:Generator_ColumnVarNameInTable="columnTipoPrestamo" msprop:Generator_UserColumnName="TipoPrestamo">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MontoAprobado" msprop:Generator_ColumnPropNameInRow="MontoAprobado" msprop:Generator_ColumnPropNameInTable="MontoAprobadoColumn" msprop:Generator_ColumnVarNameInTable="columnMontoAprobado" msprop:Generator_UserColumnName="MontoAprobado" type="xs:decimal" minOccurs="0" />
+              <xs:element name="CuotaMensual" msprop:Generator_ColumnPropNameInRow="CuotaMensual" msprop:Generator_ColumnPropNameInTable="CuotaMensualColumn" msprop:Generator_ColumnVarNameInTable="columnCuotaMensual" msprop:Generator_UserColumnName="CuotaMensual" type="xs:decimal" minOccurs="0" />
+              <xs:element name="FechaSolicitud" msprop:Generator_ColumnPropNameInRow="FechaSolicitud" msprop:Generator_ColumnPropNameInTable="FechaSolicitudColumn" msprop:Generator_ColumnVarNameInTable="columnFechaSolicitud" msprop:Generator_UserColumnName="FechaSolicitud" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Estado" msprop:Generator_ColumnPropNameInRow="Estado" msprop:Generator_ColumnPropNameInTable="EstadoColumn" msprop:Generator_ColumnVarNameInTable="columnEstado" msprop:Generator_UserColumnName="Estado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CuotasPendientes" msprop:Generator_ColumnPropNameInRow="CuotasPendientes" msprop:Generator_ColumnPropNameInTable="CuotasPendientesColumn" msprop:Generator_ColumnVarNameInTable="columnCuotasPendientes" msprop:Generator_UserColumnName="CuotasPendientes" type="xs:int" minOccurs="0" />
+              <xs:element name="MontoTotalPendiente" msprop:Generator_ColumnPropNameInRow="MontoTotalPendiente" msprop:Generator_ColumnPropNameInTable="MontoTotalPendienteColumn" msprop:Generator_ColumnVarNameInTable="columnMontoTotalPendiente" msprop:Generator_UserColumnName="MontoTotalPendiente" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:VW_PrestamosPendientes" />
+      <xs:field xpath="mstns:PrestamoID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

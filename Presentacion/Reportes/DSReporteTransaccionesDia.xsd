@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSReporteTransaccionesDia" targetNamespace="http://tempuri.org/DSReporteTransaccionesDia.xsd" xmlns:mstns="http://tempuri.org/DSReporteTransaccionesDia.xsd" xmlns="http://tempuri.org/DSReporteTransaccionesDia.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="SistemaBancario_MariaFConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="SistemaBancario_MariaFConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.Presentacion.Properties.Settings.GlobalReference.Default.SistemaBancario_MariaFConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="VW_TransaccionesDiaTableAdapter" GeneratorDataComponentClassName="VW_TransaccionesDiaTableAdapter" Name="VW_TransaccionesDia" UserDataComponentName="VW_TransaccionesDiaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="SistemaBancario_MariaFConnectionString (Settings)" DbObjectName="SistemaBancario_MariaF.dbo.VW_TransaccionesDia" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT TransaccionID, NumeroCuenta, Cliente, TipoTransaccion, Monto, Fecha, Estado, Sucursal FROM dbo.VW_TransaccionesDia</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="TransaccionID" DataSetColumn="TransaccionID" />
+              <Mapping SourceColumn="NumeroCuenta" DataSetColumn="NumeroCuenta" />
+              <Mapping SourceColumn="Cliente" DataSetColumn="Cliente" />
+              <Mapping SourceColumn="TipoTransaccion" DataSetColumn="TipoTransaccion" />
+              <Mapping SourceColumn="Monto" DataSetColumn="Monto" />
+              <Mapping SourceColumn="Fecha" DataSetColumn="Fecha" />
+              <Mapping SourceColumn="Estado" DataSetColumn="Estado" />
+              <Mapping SourceColumn="Sucursal" DataSetColumn="Sucursal" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSReporteTransaccionesDia" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSReporteTransaccionesDia" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DSReporteTransaccionesDia">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="VW_TransaccionesDia" msprop:Generator_RowEvHandlerName="VW_TransaccionesDiaRowChangeEventHandler" msprop:Generator_RowDeletedName="VW_TransaccionesDiaRowDeleted" msprop:Generator_RowDeletingName="VW_TransaccionesDiaRowDeleting" msprop:Generator_RowEvArgName="VW_TransaccionesDiaRowChangeEvent" msprop:Generator_TablePropName="VW_TransaccionesDia" msprop:Generator_RowChangedName="VW_TransaccionesDiaRowChanged" msprop:Generator_RowChangingName="VW_TransaccionesDiaRowChanging" msprop:Generator_TableClassName="VW_TransaccionesDiaDataTable" msprop:Generator_RowClassName="VW_TransaccionesDiaRow" msprop:Generator_TableVarName="tableVW_TransaccionesDia" msprop:Generator_UserTableName="VW_TransaccionesDia">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TransaccionID" msprop:Generator_ColumnPropNameInRow="TransaccionID" msprop:Generator_ColumnPropNameInTable="TransaccionIDColumn" msprop:Generator_ColumnVarNameInTable="columnTransaccionID" msprop:Generator_UserColumnName="TransaccionID" type="xs:int" />
+              <xs:element name="NumeroCuenta" msprop:Generator_ColumnPropNameInRow="NumeroCuenta" msprop:Generator_ColumnPropNameInTable="NumeroCuentaColumn" msprop:Generator_ColumnVarNameInTable="columnNumeroCuenta" msprop:Generator_UserColumnName="NumeroCuenta">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Cliente" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Cliente" msprop:Generator_ColumnPropNameInTable="ClienteColumn" msprop:Generator_ColumnVarNameInTable="columnCliente" msprop:Generator_UserColumnName="Cliente" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="201" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TipoTransaccion" msprop:Generator_ColumnPropNameInRow="TipoTransaccion" msprop:Generator_ColumnPropNameInTable="TipoTransaccionColumn" msprop:Generator_ColumnVarNameInTable="columnTipoTransaccion" msprop:Generator_UserColumnName="TipoTransaccion">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Monto" msprop:Generator_ColumnPropNameInRow="Monto" msprop:Generator_ColumnPropNameInTable="MontoColumn" msprop:Generator_ColumnVarNameInTable="columnMonto" msprop:Generator_UserColumnName="Monto" type="xs:decimal" />
+              <xs:element name="Fecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Estado" msprop:Generator_ColumnPropNameInRow="Estado" msprop:Generator_ColumnPropNameInTable="EstadoColumn" msprop:Generator_ColumnVarNameInTable="columnEstado" msprop:Generator_UserColumnName="Estado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Sucursal" msprop:Generator_ColumnPropNameInRow="Sucursal" msprop:Generator_ColumnPropNameInTable="SucursalColumn" msprop:Generator_ColumnVarNameInTable="columnSucursal" msprop:Generator_UserColumnName="Sucursal" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:VW_TransaccionesDia" />
+      <xs:field xpath="mstns:TransaccionID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
